@@ -1,138 +1,83 @@
-#moduł przechowuje początkową liczbę klastrów,
-#oraz poczatkową pustą listę klastrów i centroidów.
-#UWAGA: wartości poczatkowe zmiennych modułowych
-#       są dostępne po każdorazowym załadowaniu modułu
+Analiza zbioru TopBabyNamesbyState dla cwiczen 3/4
 
-import math
-import random
-import intro
-
-liczbaKlastrów=100
-# poczatkowa liczba klastrów
-klastry=[]
-#każdy z klastrów jest listą krotekNormal położonych najbliżej centroidy
-Centroidy=[]
-
-def test():
-    print('\nLICZBA KLASTRÓW ',liczbaKlastrów)
-    intro.wczytajDane()
-    intro.normalizujDane()
-    losujCentroidy()
-    wypiszCentroidy()
-    przypiszKrotkomNumeryKlastrów()
-    #intro.wypiszKrotkiNormal()
-    utwórzKlastry()
-    wypiszKlastry()
-    newCentroidy()
-    wypiszCentroidy()
-
-def losujCentroide():
-# losuje początkowe położenie centroidy dla pojedynczego klastra
-    centroida=[]
-    state=random.randint(2,102)
-    centroida.append(state)
-    sex=random.choice([50,100])
-    centroida.append(sex)
-    year=random.randint(0,102)
-    centroida.append(year)
-    if sex==100:
-        name=random.randint(1,56)
-    else:
-        name=random.randint(57,96)
-    centroida.append(name)
-    evens=random.uniform(0.18,140.0)
-    centroida.append(evens)
-    return centroida
-
-def losujCentroidy():
-# losuje określoną przez liczbę klastrów poczatkowe położenia centroid
-    i=1
-    while i<=liczbaKlastrów:
-        Centroidy.append(losujCentroide())
-        i=i+1
-
-def wypiszCentroide(centroida):
-       print ('%4d %4d %4d %4d %7.3f'%(centroida[0],centroida[1],centroida[2],centroida[3],centroida[4]))
-
-def wypiszCentroidy():
-# wypisuje do interpretera aktualne wartości wszystkich centroid
-   print('CENTROIDY')
-   for centroida in Centroidy:
-      wypiszCentroide(centroida)
-
-def EuklidesPower(krotkaNormal,centroida):
-# zwraca kwadrat odległości euklidesowej danej krotkiNormal od danej centroidy
-   suma=0
-   for i in range(0,len(krotkaNormal)-1):
-       if i != 1:
-          dif=centroida[i]-krotkaNormal[i]
-          difpow=math.pow(dif,2)
-          suma+=difpow
-   distance=math.sqrt(suma)
-   return math.pow(distance,2)
-
-def przypiszKrotkomNumeryKlastrów():
-# przypisuje każdej znormalizowanej krotce najbliższą centroidę
-    for krotkaNormal in intro.krotkiNormal:
-        minimum=1e100
-        for i in range(len(Centroidy)):
-            next=EuklidesPower(krotkaNormal,Centroidy[i])
-            if next<minimum:
-                minimum=next
-                minimumIndex=i
-        krotkaNormal[5]=minimumIndex
-
-def utwórzKlastry():
-    for i in range(0,len(Centroidy)):
-        klaster=[]
-        for krotka in intro.krotkiNormal:
-            if krotka[5]==i:
-                klaster.append(krotka)
-        klastry.append(klaster)
-
-def wypiszKlaster(nrKlastra):
-    print('NUMER KLASTRA ',nrKlastra)
-    for krotka in klastry[nrKlastra]:
-        print ('%4d %4d %4d %4d %7.3f %4d'%(krotka[0],krotka[1],krotka[2],krotka[3],krotka[4],krotka[5]))
-
-def wypiszKlastry():
-# wypisuje do interpretera aktualne wartości wszystkich klastrów
-    for numer in range(0,len(Centroidy)):
-       wypiszKlaster(numer)
-
-def newCentroide(klaster):
-# oblicza nowe położenie centroidy we wskazanym klastrze
-# i zwraca wynik w postaci nowej centroidy dla wskazanego klastra
-    sumState=sumYear=sumEven=0
-    sumFemName=sumMalName=numFemName=numMalName=0
-    centroida=[]
-    for krotka in klaster:
-        sumState+=krotka[0]
-        if krotka [1]==100:
-            sumFemName+=krotka[3]
-            numFemName+=1
-        else:
-            sumMalName+=krotka[3]
-            numMalName+=1
-        sumYear+=krotka[2]
-        sumEven+=krotka[4]
-    centroida.append(sumState//len(klaster))
-    if numFemName>=numMalName:
-        centroida.append(100)
-    else:
-        centroida.append(50)
-    centroida.append(sumYear//len(klaster))
-    if numFemName>=numMalName:
-        centroida.append(sumFemName//numFemName)
-    else:
-        centroida.append(sumMalName//numMalName)
-    centroida.append(sumEven/len(klaster))
-    return centroida
-
-def newCentroidy():
-    Centroidy=[]
-    print('\nprzesunięto centroidy ------------')
-    for nr in range(liczbaKlastrów):
-        Centroidy.append(newCentroide(klastry[nr]))
+Badanie wplywu liczby klastrow na otrzymywane grupy danych.
 
 
+
+k = 3
+niepuste klastry: 3 / 3
+wcss = 22591079.38
+  klaster 1: size=4726, avg_year=1959.7, avg_occ=1079.1, female=100.0%, male=0.0%
+  klaster 2: size=3074, avg_year=1937.9, avg_occ=1730.6, female=7.0%, male=93.0%
+  klaster 3: size=2706, avg_year=1989.5, avg_occ=753.2, female=11.5%, male=88.5%
+
+k = 4
+niepuste klastry: 4 / 4
+wcss = 19088676.08
+  klaster 1: size=4545, avg_year=1960.0, avg_occ=932.3, female=100.0%, male=0.0%
+  klaster 2: size=2600, avg_year=1989.6, avg_occ=760.2, female=11.6%, male=88.4%
+  klaster 3: size=2552, avg_year=1935.4, avg_occ=931.2, female=7.7%, male=92.3%
+  klaster 4: size=809, avg_year=1955.3, avg_occ=4780.4, female=25.8%, male=74.2%
+
+k = 5
+niepuste klastry: 5 / 5
+wcss = 15949501.54
+  klaster 1: size=2595, avg_year=1989.1, avg_occ=768.2, female=10.8%, male=89.2%
+  klaster 2: size=2534, avg_year=1935.3, avg_occ=946.7, female=7.0%, male=93.0%
+  klaster 3: size=2420, avg_year=1971.1, avg_occ=840.4, female=99.8%, male=0.2%
+  klaster 4: size=2193, avg_year=1948.4, avg_occ=1056.1, female=100.0%, male=0.0%
+  klaster 5: size=764, avg_year=1954.8, avg_occ=4863.0, female=24.9%, male=75.1%
+
+k = 8
+niepuste klastry: 8 / 8
+wcss = 11309142.38
+  klaster 1: size=1798, avg_year=1991.9, avg_occ=657.6, female=100.0%, male=0.0%
+  klaster 2: size=1566, avg_year=1951.8, avg_occ=1102.1, female=100.0%, male=0.0%
+  klaster 3: size=1537, avg_year=1953.0, avg_occ=764.9, female=6.9%, male=93.1%
+  klaster 4: size=1519, avg_year=1937.6, avg_occ=1156.1, female=100.0%, male=0.0%
+  klaster 5: size=1447, avg_year=1930.1, avg_occ=1121.5, female=6.4%, male=93.6%
+
+k = 10
+niepuste klastry: 10 / 10
+wcss = 10122243.55
+  klaster 1: size=1699, avg_year=1991.7, avg_occ=642.8, female=100.0%, male=0.0%
+  klaster 2: size=1638, avg_year=1960.4, avg_occ=646.2, female=6.0%, male=94.0%
+  klaster 3: size=1433, avg_year=1953.9, avg_occ=685.7, female=100.0%, male=0.0%
+  klaster 4: size=1381, avg_year=1936.3, avg_occ=997.5, female=100.0%, male=0.0%
+  klaster 5: size=1353, avg_year=1929.0, avg_occ=908.5, female=7.0%, male=93.0%
+
+k = 13
+niepuste klastry: 13 / 13
+wcss = 8490269.23
+  klaster 1: size=1797, avg_year=1992.6, avg_occ=612.0, female=100.0%, male=0.0%
+  klaster 2: size=1478, avg_year=1943.3, avg_occ=948.2, female=100.0%, male=0.0%
+  klaster 3: size=1232, avg_year=1936.9, avg_occ=719.0, female=12.1%, male=87.9%
+  klaster 4: size=1202, avg_year=1992.4, avg_occ=551.9, female=3.0%, male=97.0%
+  klaster 5: size=1169, avg_year=1941.7, avg_occ=748.0, female=100.0%, male=0.0%
+
+k = 14
+niepuste klastry: 14 / 14
+wcss = 7095971.95
+  klaster 1: size=1233, avg_year=1986.7, avg_occ=716.4, female=100.0%, male=0.0%
+  klaster 2: size=1212, avg_year=1987.7, avg_occ=579.6, female=100.0%, male=0.0%
+  klaster 3: size=1176, avg_year=1934.2, avg_occ=1063.9, female=100.0%, male=0.0%
+  klaster 4: size=1162, avg_year=1988.6, avg_occ=571.7, female=1.8%, male=98.2%
+  klaster 5: size=1102, avg_year=1932.5, avg_occ=663.2, female=13.2%, male=86.8%
+
+k = 15
+niepuste klastry: 15 / 15
+wcss = 6958197.59
+  klaster 1: size=1253, avg_year=1986.4, avg_occ=693.3, female=100.0%, male=0.0%
+  klaster 2: size=1180, avg_year=1987.9, avg_occ=575.3, female=100.0%, male=0.0%
+  klaster 3: size=1174, avg_year=1934.2, avg_occ=1064.9, female=100.0%, male=0.0%
+  klaster 4: size=1134, avg_year=1933.1, avg_occ=732.9, female=12.8%, male=87.2%
+  klaster 5: size=1084, avg_year=1989.8, avg_occ=587.7, female=1.8%, male=98.2%
+
+k = 18
+niepuste klastry: 18 / 18
+wcss = 6596553.97
+  klaster 1: size=1212, avg_year=1986.6, avg_occ=686.6, female=100.0%, male=0.0%
+  klaster 2: size=1203, avg_year=1987.8, avg_occ=574.8, female=100.0%, male=0.0%
+  klaster 3: size=1172, avg_year=1934.2, avg_occ=1065.3, female=100.0%, male=0.0%
+  klaster 4: size=1060, avg_year=1989.2, avg_occ=530.3, female=2.2%, male=97.8%
+  klaster 5: size=1005, avg_year=1931.5, avg_occ=608.3, female=14.1%, male=85.9%

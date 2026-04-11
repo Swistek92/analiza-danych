@@ -4,6 +4,7 @@
 # funkcje wczytywania i wypisywania krotek,
 # funkcję normalizacji danych
 
+# Szybki test modułu: wczytuje dane, normalizuje je i wypisuje wynik.
 def test():
     wczytajDane()
     #wypiszDane()
@@ -38,19 +39,25 @@ names= {'Mary':1,'Linda':2,'Debra':3,'Lisa':4,'Michelle':5,'Jennifer':6,'Jessica
         'Larry':87,'Austin':88,'Owen':89,'Wyatt':90,'Jose':91,'Joe':92,
         'Isaiah':93,'Benjamin':94,'Nicholas':95,'Andrew':96}
 
+# Wczytuje rekordy z pliku CSV do listy surowych danych.
 def wczytajDane():
 # wczytuje dane ze wskazanego pliku tekstowego do listy krotkiDane
    import csv
-   with open('C:\WSTI\AEH zima 21_22\AI\dane.txt','r') as csvfile:
+   krotkiDane.clear()
+   with open('TopBabyNamesbyState.csv','r', newline='', encoding='utf-8') as csvfile:
       csvreader = csv.reader(csvfile)
       for krotka in csvreader:
+         if krotka and krotka[0] == 'State':
+            continue
          krotkiDane.append(krotka)
 
+# Wypisuje surowe rekordy w postaci tekstowej.
 def wypiszDane():
 # wypisuje zawartość listy krotkiDane do interpretera
    for krotka in krotkiDane:
        print(krotka[0]," ",krotka[1]," ",krotka[2],'%-10s'%(krotka[3]),'%4s'%krotka[4])
 
+# Wypisuje rekordy po normalizacji wraz z numerem klastra.
 def wypiszKrotkiNormal():
 # wypisuje zawartość listy krotkiNormal do interpretera
    print('KROTKI NORMAL')
@@ -58,9 +65,11 @@ def wypiszKrotkiNormal():
       print ('%4d %4d %4d %4d %7.3f %4d'%(krotka[0],krotka[1],krotka[2],krotka[3],krotka[4],krotka[5]))
 
 
+# Zamienia atrybuty tekstowe i liczbowe na postac numeryczna dla k-means.
 def normalizujDane():
 # normalizuje dane surowe z listy *krotki* i wpisuje je do listy *krotkiNormal*
 # -1 oznacza, że nie wpisano jeszcze numeru klastra, do którego należy krotka
+   krotkiNormal.clear()
    for i in range(len(krotkiDane)):
       krotka=[]
       first=krotkiDane[i][0]

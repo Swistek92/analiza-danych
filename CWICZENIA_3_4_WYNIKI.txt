@@ -1,0 +1,83 @@
+Analiza zbioru TopBabyNamesbyState dla cwiczen 3/4
+
+Badanie wplywu liczby klastrow na otrzymywane grupy danych.
+
+
+
+k = 3
+niepuste klastry: 3 / 3
+wcss = 22591079.38
+  klaster 1: size=4726, avg_year=1959.7, avg_occ=1079.1, female=100.0%, male=0.0%
+  klaster 2: size=3074, avg_year=1937.9, avg_occ=1730.6, female=7.0%, male=93.0%
+  klaster 3: size=2706, avg_year=1989.5, avg_occ=753.2, female=11.5%, male=88.5%
+
+k = 4
+niepuste klastry: 4 / 4
+wcss = 19088676.08
+  klaster 1: size=4545, avg_year=1960.0, avg_occ=932.3, female=100.0%, male=0.0%
+  klaster 2: size=2600, avg_year=1989.6, avg_occ=760.2, female=11.6%, male=88.4%
+  klaster 3: size=2552, avg_year=1935.4, avg_occ=931.2, female=7.7%, male=92.3%
+  klaster 4: size=809, avg_year=1955.3, avg_occ=4780.4, female=25.8%, male=74.2%
+
+k = 5
+niepuste klastry: 5 / 5
+wcss = 15949501.54
+  klaster 1: size=2595, avg_year=1989.1, avg_occ=768.2, female=10.8%, male=89.2%
+  klaster 2: size=2534, avg_year=1935.3, avg_occ=946.7, female=7.0%, male=93.0%
+  klaster 3: size=2420, avg_year=1971.1, avg_occ=840.4, female=99.8%, male=0.2%
+  klaster 4: size=2193, avg_year=1948.4, avg_occ=1056.1, female=100.0%, male=0.0%
+  klaster 5: size=764, avg_year=1954.8, avg_occ=4863.0, female=24.9%, male=75.1%
+
+k = 8
+niepuste klastry: 8 / 8
+wcss = 11309142.38
+  klaster 1: size=1798, avg_year=1991.9, avg_occ=657.6, female=100.0%, male=0.0%
+  klaster 2: size=1566, avg_year=1951.8, avg_occ=1102.1, female=100.0%, male=0.0%
+  klaster 3: size=1537, avg_year=1953.0, avg_occ=764.9, female=6.9%, male=93.1%
+  klaster 4: size=1519, avg_year=1937.6, avg_occ=1156.1, female=100.0%, male=0.0%
+  klaster 5: size=1447, avg_year=1930.1, avg_occ=1121.5, female=6.4%, male=93.6%
+
+k = 10
+niepuste klastry: 10 / 10
+wcss = 10122243.55
+  klaster 1: size=1699, avg_year=1991.7, avg_occ=642.8, female=100.0%, male=0.0%
+  klaster 2: size=1638, avg_year=1960.4, avg_occ=646.2, female=6.0%, male=94.0%
+  klaster 3: size=1433, avg_year=1953.9, avg_occ=685.7, female=100.0%, male=0.0%
+  klaster 4: size=1381, avg_year=1936.3, avg_occ=997.5, female=100.0%, male=0.0%
+  klaster 5: size=1353, avg_year=1929.0, avg_occ=908.5, female=7.0%, male=93.0%
+
+k = 13
+niepuste klastry: 13 / 13
+wcss = 8490269.23
+  klaster 1: size=1797, avg_year=1992.6, avg_occ=612.0, female=100.0%, male=0.0%
+  klaster 2: size=1478, avg_year=1943.3, avg_occ=948.2, female=100.0%, male=0.0%
+  klaster 3: size=1232, avg_year=1936.9, avg_occ=719.0, female=12.1%, male=87.9%
+  klaster 4: size=1202, avg_year=1992.4, avg_occ=551.9, female=3.0%, male=97.0%
+  klaster 5: size=1169, avg_year=1941.7, avg_occ=748.0, female=100.0%, male=0.0%
+
+k = 14
+niepuste klastry: 14 / 14
+wcss = 7095971.95
+  klaster 1: size=1233, avg_year=1986.7, avg_occ=716.4, female=100.0%, male=0.0%
+  klaster 2: size=1212, avg_year=1987.7, avg_occ=579.6, female=100.0%, male=0.0%
+  klaster 3: size=1176, avg_year=1934.2, avg_occ=1063.9, female=100.0%, male=0.0%
+  klaster 4: size=1162, avg_year=1988.6, avg_occ=571.7, female=1.8%, male=98.2%
+  klaster 5: size=1102, avg_year=1932.5, avg_occ=663.2, female=13.2%, male=86.8%
+
+k = 15
+niepuste klastry: 15 / 15
+wcss = 6958197.59
+  klaster 1: size=1253, avg_year=1986.4, avg_occ=693.3, female=100.0%, male=0.0%
+  klaster 2: size=1180, avg_year=1987.9, avg_occ=575.3, female=100.0%, male=0.0%
+  klaster 3: size=1174, avg_year=1934.2, avg_occ=1064.9, female=100.0%, male=0.0%
+  klaster 4: size=1134, avg_year=1933.1, avg_occ=732.9, female=12.8%, male=87.2%
+  klaster 5: size=1084, avg_year=1989.8, avg_occ=587.7, female=1.8%, male=98.2%
+
+k = 18
+niepuste klastry: 18 / 18
+wcss = 6596553.97
+  klaster 1: size=1212, avg_year=1986.6, avg_occ=686.6, female=100.0%, male=0.0%
+  klaster 2: size=1203, avg_year=1987.8, avg_occ=574.8, female=100.0%, male=0.0%
+  klaster 3: size=1172, avg_year=1934.2, avg_occ=1065.3, female=100.0%, male=0.0%
+  klaster 4: size=1060, avg_year=1989.2, avg_occ=530.3, female=2.2%, male=97.8%
+  klaster 5: size=1005, avg_year=1931.5, avg_occ=608.3, female=14.1%, male=85.9%
